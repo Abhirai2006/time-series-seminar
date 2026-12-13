@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Series Data and Trend Analysis | Data Mining Seminar, Batch 4</title>
+<meta name="description" content="Interactive seminar on time series data and trend analysis (Data Mining 21AI563, Module 5), presented by Batch 4, Mysore University School of Engineering.">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<noscript><p style="padding:40px;font:24px sans-serif">This presentation needs JavaScript. Please enable it and reload.</p></noscript>
+<div id="viewport"><div id="stage">
+<section class="scene" id="s1" data-n="1">
+
+<div id="hero3d"></div>
+<div class="logos a2"><div><img src="assets/logo_muse.png" alt="MUSE logo"></div><div><img src="assets/logo_uom.png" alt="University of Mysore logo"></div></div>
+<div class="cover-text">
+  <div class="eyebrow a1">Mysore University School of Engineering · Data Mining (21AI563) · Module 5 Seminar</div>
+  <h1 class="a2">Time Series <span class="scr">Data</span><br>and Trend Analysis</h1>
+  <p class="lede a3">Introduction to <em>time series data</em> and the <em>techniques used for trend analysis</em>.</p>
+  <div class="byline a4">Presented by Batch 4</div>
+  <ul class="team a4" id="team"></ul>
+</div>
+<div class="faculty a5"><p>Submitted to</p><b id="faculty"></b></div>
+<div class="cover-hint a6">drag the series to turn it</div>
+<aside class="notes"><p>Good morning ma'am and good morning everyone. We are Batch 4, and today we will present two seminar topics from Module 5 of Data Mining. The first topic is an introduction to time series data, and the second is the different techniques used for trend analysis in time series data.</p><p>All ten of us will present, and we will share the slides between us.</p></aside>
+</section>
+
+<section class="scene" id="s2" data-n="2">
+
+<div class="eyebrow a1">Overview</div><h2 class="a1">What we will <span class="scr">cover</span></h2>
+<div class="agenda a2">
+  <div class="part p1"><header><div class="eyebrow">Part 1</div><h3>Introduction to time series data</h3></header><ol><li><button data-go="3"><span class="n">1</span>What a time series is</button></li><li><button data-go="4"><span class="n">2</span>Where we see it in daily life</button></li><li><button data-go="5"><span class="n">3</span>Types and characteristics</button></li><li><button data-go="7"><span class="n">4</span>Preparing the data</button></li><li><button data-go="8"><span class="n">5</span>Time series mining tasks</button></li></ol></div>
+  <div class="part p2"><header><div class="eyebrow">Part 2</div><h3>Techniques for trend analysis</h3></header><ol><li><button data-go="9"><span class="n">1</span>Four components and two models</button></li><li><button data-go="11"><span class="n">2</span>What trend analysis is</button></li><li><button data-go="13"><span class="n">3</span>Freehand and semi-average methods</button></li><li><button data-go="15"><span class="n">4</span>Moving average and least squares</button></li><li><button data-go="19"><span class="n">5</span>Comparison, applications, summary</button></li></ol></div>
+</div>
+<p class="small a3">Syllabus: Module 5, Mining time series data. Click any item to jump to it.</p>
+<aside class="notes"><p>Here is how our presentation is organised. Part 1 is the introduction to time series data: what a time series is, where we find it, its types and characteristics, how the data is prepared, and the main mining tasks.</p><p>Part 2 is about trend analysis. We will see the four components of a time series, and then four techniques to find the trend: the freehand, semi-average, moving average and least squares methods. All four use one common example, so they can be compared fairly. We finish with a comparison, applications and a summary. Now Shashank will start with the basics.</p></aside>
+</section>
+
+<section class="scene" id="s3" data-n="3">
+
+<div class="eyebrow a1">Part 1 · Introduction to time series data</div><h2 class="a1">What is a <span class="scr">time series</span>?</h2>
+<div class="row" style="flex:1;gap:28px">
+  <div class="col" style="width:640px;gap:20px">
+    <p class="a2" style="font-size:31px;line-height:1.33;color:var(--ink)">A <b>time series</b> is a sequence of values recorded at successive points in time, usually at equal intervals.</p>
+    <div class="card a3" style="padding:18px 24px"><div class="formula">Y = { y<sub>1</sub>, y<sub>2</sub>, y<sub>3</sub>, ..., y<sub>n</sub> }</div></div>
+    <div class="legend a4"><span class="pill">Order matters</span><span class="pill">Values are related</span><span class="pill">Mining finds patterns</span></div>
+    <div class="soft a5"><h4 style="margin-bottom:10px">Why order matters</h4>
+      <p style="font-size:24px">Shuffle a list of student names and nothing is lost.</p>
+      <p style="font-size:24px;margin-top:4px">Shuffle the years above and the rising pattern disappears.</p>
+      <p style="font-size:24px;margin-top:4px">Each value usually depends on the values just before it.</p></div>
+  </div>
+  <div class="card grow a3" style="display:flex;flex-direction:column;gap:12px">
+    <div class="lbl" style="margin:0">Yearly sales of a shop, Rs. lakh (sample data, not real data)</div>
+    <div id="c3" style="flex:1"></div>
+    <div class="btns"><button class="btn hot" id="b3shuf">Shuffle the years</button><button class="btn" id="b3rest">Restore the order</button></div>
+    <div class="msg" id="m3" style="min-height:40px;margin-top:-4px"></div>
+  </div>
+</div>
+<aside class="notes"><p>Thank you, Sharon. A time series is a sequence of data points measured at successive points in time, usually at equal intervals, such as every hour, every day or every year.</p><p>We write it as Y equals y1, y2, up to yn. The small table on the slide shows the yearly sales of a shop.</p><p>What makes a time series special is that the order matters. If we shuffle a list of student names, nothing is lost. But if we shuffle the sales values, as shown in the last row, the growth pattern disappears. Also, each value is usually related to the values just before it.</p><p>Mining a time series means discovering useful patterns in such sequences, such as trends, repeating patterns and unusual points.</p></aside>
+</section>
+
+<section class="scene" id="s4" data-n="4">
+
+<div class="eyebrow a1">Part 1 · Introduction to time series data</div><h2 class="a1">Where do we see <span class="scr">time series</span> data?</h2>
+<div class="g3 a2" style="gap:24px">
+<div class="tcard" style="padding:22px 28px;gap:6px"><div class="top"><span class="ic bg-b sm"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><h3 style="font-size:34px">Financial</h3><p style="font-size:24px">Stock prices, inflation</p></div></div><div data-spark="stock" data-color="#2F6DB5"></div></div><div class="tcard" style="padding:22px 28px;gap:6px"><div class="top"><span class="ic bg-y sm"><svg viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg></span><div><h3 style="font-size:34px">Industrial</h3><p style="font-size:24px">Power consumption</p></div></div><div data-spark="power" data-color="#E09B24"></div></div><div class="tcard" style="padding:22px 28px;gap:6px"><div class="top"><span class="ic bg-t sm"><svg viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L4 20a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-12V2"/></svg></span><div><h3 style="font-size:34px">Scientific</h3><p style="font-size:24px">Experiment results</p></div></div><div data-spark="science" data-color="#2A7F86"></div></div><div class="tcard" style="padding:22px 28px;gap:6px"><div class="top"><span class="ic bg-m sm"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 20 11a4 4 0 0 1-1 7z"/></svg></span><div><h3 style="font-size:34px">Meteorological</h3><p style="font-size:24px">Rainfall, temperature</p></div></div><div data-spark="weather" data-color="#2E7D4F"></div></div><div class="tcard" style="padding:22px 28px;gap:6px"><div class="top"><span class="ic bg-r sm"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></span><div><h3 style="font-size:34px">Healthcare</h3><p style="font-size:24px">ECG, heart rate</p></div></div><div data-spark="ecg" data-color="#B03A2E"></div></div><div class="tcard" style="padding:22px 28px;gap:6px"><div class="top"><span class="ic bg-o sm"><svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg></span><div><h3 style="font-size:34px">Business</h3><p style="font-size:24px">Monthly sales</p></div></div><div data-spark="sales" data-color="#EA580C"></div></div>
+</div>
+<div class="row a3" style="align-items:center;justify-content:space-between;gap:24px">
+  <p style="font-size:30px;color:var(--ink)">In every case we ask: <b>what pattern does the data follow, and what happens next?</b></p>
+  <span class="pill" style="white-space:nowrap">Illustrative graphs, not real data</span>
+</div>
+<aside class="notes"><p>Time series data is all around us. The four graphs show a stock price, daily temperature, an ECG, which is the electrical signal of the heart, and the monthly sales of a business. These graphs are only illustrations, not real data.</p><p>The textbook lists financial, industrial, scientific and meteorological applications, for example stock prices, power consumption, experiment results and rainfall. We have also added healthcare and business.</p><p>In every case the questions are the same: what pattern does the data follow over time, and what is likely to happen next? Now Shree Vaibhav will explain the types and characteristics.</p></aside>
+</section>
+
+<section class="scene" id="s5" data-n="5">
+
+<div class="eyebrow a1">Part 1 · Introduction to time series data</div><h2 class="a1">Types of <span class="scr">time series</span> data</h2>
+<div class="g3 a2" style="gap:24px">
+  <div class="card tcol" data-kind="vars"><h3>By number of variables</h3><div class="seg" style="margin:14px 0"><button data-v="0" class="on">Univariate</button><button data-v="1">Multivariate</button></div><div class="viz"></div><p class="desc" style="min-height:80px"></p></div>
+  <div class="card tcol" data-kind="behav"><h3>By behaviour over time</h3><div class="seg" style="margin:14px 0"><button data-v="0" class="on">Stationary</button><button data-v="1">Non-stationary</button></div><div class="viz"></div><p class="desc" style="min-height:80px"></p></div>
+  <div class="card tcol" data-kind="rec"><h3>By how it is recorded</h3><div class="seg" style="margin:14px 0"><button data-v="0" class="on">Regular</button><button data-v="1">Irregular</button></div><div class="viz"></div><p class="desc" style="min-height:80px"></p></div>
+</div>
+<div class="navy a3"><p style="font-size:30px">Most real series, such as sales or share prices, are <b>non-stationary</b>. That is why we need <b>trend analysis</b>.</p></div>
+<aside class="notes"><p>Thank you, Shashank. Time series data can be classified in a few ways, as the graphs show.</p><p>By the number of variables: a univariate series records one variable, such as daily temperature, and a multivariate series records several together, such as temperature and humidity.</p><p>By behaviour over time: a stationary series stays around a stable average, like the green graph. A non-stationary series has an average that keeps changing, usually because of a trend, like the red graph. Most real series, such as sales or share prices, are non-stationary, and this is why we need trend analysis.</p><p>By how values are recorded: continuous, like an ECG, or discrete, like one reading a day; and regular, with equal gaps, or irregular. Most methods today assume regular intervals.</p></aside>
+</section>
+
+<section class="scene" id="s6" data-n="6">
+
+<div class="eyebrow a1">Part 1 · Introduction to time series data</div><h2 class="a1">Characteristics and <span class="scr">challenges</span></h2>
+<div class="g3 a2" style="gap:24px">
+<div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-n sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><h3 style="font-size:32px">Time ordering</h3></div><p style="font-size:24px;min-height:68px">The sequence is fixed and cannot be shuffled.</p><div data-spark6="order"></div></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-b sm"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h3 style="font-size:32px">Autocorrelation</h3></div><p style="font-size:24px;min-height:68px">Today's value depends on earlier values, so points are not independent.</p><div data-spark6="auto"></div></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-t sm"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span><h3 style="font-size:32px">Large and high dimensional</h3></div><p style="font-size:24px;min-height:68px">A sensor can record millions of values in a day.</p><div data-spark6="large"></div></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-m sm"><svg viewBox="0 0 24 24"><polyline points="2 12 5 8 8 15 11 6 14 17 17 9 20 13 22 12"/></svg></span><h3 style="font-size:32px">Noise</h3></div><p style="font-size:24px;min-height:68px">Instruments add small random errors.</p><div data-spark6="noise"></div></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-r sm"><svg viewBox="0 0 24 24"><path d="M3 12h5M16 12h5"/><circle cx="12" cy="12" r="1.5"/></svg></span><h3 style="font-size:32px">Missing values</h3></div><p style="font-size:24px;min-height:68px">Sensors fail, and sampling can be irregular.</p><div data-spark6="missing"></div></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-o sm"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><h3 style="font-size:32px">Mixed patterns</h3></div><p style="font-size:24px;min-height:68px">Trend, seasonal and random parts in one series. This leads to Part 2.</p><div data-spark6="mixed"></div></div>
+</div>
+<aside class="notes"><p>Now the characteristics of time series data and the challenges they bring. There are six points.</p><p>One, time ordering: the sequence cannot be shuffled. Two, autocorrelation: today's value is related to yesterday's, so points are not independent. Three, large size: a sensor recording 100 times a second produces millions of values in a day. Four, noise: instruments make small random errors. Five, missing values and irregular sampling: sensors fail and gaps appear. Six, mixed patterns: one series can hold a trend, a seasonal pattern and random variation together.</p><p>This sixth point leads to the second half of our talk. But first, Shree Vaishnavi will explain how the data is prepared.</p></aside>
+</section>
+
+<section class="scene" id="s7" data-n="7">
+
+<div class="eyebrow a1">Part 1 · Introduction to time series data</div><h2 class="a1">Preparing <span class="scr">time series</span> data</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:600px;gap:14px" id="tg7">
+    <button class="tog" data-p="fill"><span class="ic bg-r sm"><svg viewBox="0 0 24 24"><path d="M3 12h5M16 12h5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Interpolation<small>Fill missing values from the neighbouring points.</small></span></button>
+    <button class="tog" data-p="smooth"><span class="ic bg-b sm"><svg viewBox="0 0 24 24"><path d="M2 14c2-6 4 2 6-3s4 3 6-2 4 4 8-1"/></svg></span><span>Smoothing<small>Reduce noise, for example with a moving average.</small></span></button>
+    <button class="tog" data-p="norm"><span class="ic bg-t sm"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/></svg></span><span>Normalisation<small>Scale series to a common range such as 0 to 1.</small></span></button>
+    <button class="tog" data-p="resamp"><span class="ic bg-o sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><span>Resampling<small>Convert irregular readings to equal intervals.</small></span></button>
+    <p class="small" style="margin-top:4px">Click each step to apply it to the series. Illustrative data, not real data.</p>
+  </div>
+  <div class="card grow" style="display:flex;flex-direction:column;gap:8px"><div class="lbl" id="l7" style="margin:0"></div><div id="c7" style="flex:1"></div></div>
+</div>
+<aside class="notes"><p>Thank you, Vaibhav. Before mining, the data has to be cleaned. This is the pre-processing step from Module 1. Three problems are very common, shown by the three small graphs.</p><p>The first graph is noisy raw data. We reduce noise by smoothing, for example with a moving average, which we will study later. The second has gaps, meaning missing values. We fill them by interpolation, which means estimating a value from its neighbours. The third shows the data after smoothing. The gold line is much easier to read than the grey one.</p><p>Two more steps are common. Normalisation scales series to a common range such as 0 to 1. Resampling converts irregular readings into equal time intervals.</p></aside>
+</section>
+
+<section class="scene" id="s8" data-n="8">
+
+<div class="eyebrow a1">Part 1 · Introduction to time series data</div><h2 class="a1">Time series data <span class="scr">mining</span> tasks</h2>
+<div class="g3 a2" style="gap:24px">
+<div class="tcard" style="padding:26px 30px"><div class="top"><span class="ic bg-b sm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg></span><h3>Indexing</h3></div><p>Find series similar to a given one.</p></div><div class="tcard" style="padding:26px 30px"><div class="top"><span class="ic bg-t sm"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/></svg></span><h3>Clustering</h3></div><p>Group similar series together.</p></div><div class="tcard" style="padding:26px 30px"><div class="top"><span class="ic bg-n sm"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span><h3>Classification</h3></div><p>Assign a series to a known class.</p></div><div class="tcard" style="padding:26px 30px"><div class="top"><span class="ic bg-g sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Forecasting</h3></div><p>Estimate future values.</p></div><div class="tcard" style="padding:26px 30px"><div class="top"><span class="ic bg-r sm"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><line x1="12" y1="10" x2="12" y2="15"/><line x1="12" y1="18" x2="12" y2="18.1"/></svg></span><h3>Anomaly detection</h3></div><p>Find unusual points.</p></div><div class="tcard hot" style="padding:26px 30px"><div class="top"><span class="ic sm" style="background:#fff"><svg viewBox="0 0 24 24" style="stroke:#EA580C"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span><h3>Trend analysis</h3></div><p>Find the long-term direction. Our focus today.</p></div>
+</div>
+<div class="soft a3 row" style="align-items:center;gap:26px;padding:20px 34px">
+  <h4>Similarity measures</h4><span class="pill" style="font-size:26px;padding:8px 22px">Euclidean distance</span><span class="pill" style="font-size:26px;padding:8px 22px">Dynamic time warping (DTW)</span>
+  <div id="c8" style="margin-left:auto;width:520px;height:90px"></div>
+</div>
+<aside class="notes"><p>Once the data is ready, what do we do with it? The main mining tasks are on the slide.</p><p>Indexing means finding series similar to a given one. Clustering groups similar series. Classification assigns a series to a known class, for example a normal or abnormal ECG. Forecasting estimates future values. Anomaly detection finds unusual points, such as a sudden spike in network traffic. And trend analysis, highlighted here, finds the long-term direction of the data.</p><p>Many of these tasks need a measure of similarity between two series. Two common ones are Euclidean distance and dynamic time warping, which matches patterns even when they are stretched in time.</p><p>Trend analysis is our focus now. Sinchana will take us there.</p></aside>
+</section>
+
+<section class="scene" id="s9" data-n="9">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">The four <span class="scr">components</span> of a time series</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:1060px;gap:14px">
+    <div class="g4" style="gap:12px" id="tg9">
+      <button class="tog on" data-c="T" style="padding:12px 16px;gap:12px"><span class="dot bg-o">T</span><span>Trend</span></button>
+      <button class="tog on" data-c="C" style="padding:12px 16px;gap:12px"><span class="dot bg-b">C</span><span>Cyclic</span></button>
+      <button class="tog on" data-c="S" style="padding:12px 16px;gap:12px"><span class="dot bg-g">S</span><span>Seasonal</span></button>
+      <button class="tog on" data-c="I" style="padding:12px 16px;gap:12px"><span class="dot bg-m">I</span><span>Irregular</span></button>
+    </div>
+    <div class="row" style="align-items:center;justify-content:space-between">
+      <div class="seg" id="mode9"><button class="on" data-m="add">Additive</button><button data-m="mul">Multiplicative</button></div>
+      <div class="formula" id="f9" style="font-size:46px"></div>
+    </div>
+    <div class="card" style="padding:12px 18px"><div id="c9"></div></div>
+  </div>
+  <div class="col grow" style="gap:12px" id="p9">
+    <div class="card pan row" data-c="T" style="padding:14px 20px;gap:16px;align-items:center;flex:1"><div style="width:292px"><div class="lbl tc-o" style="margin-bottom:4px">Trend</div><p style="font-size:21px;line-height:1.3">General direction over a long period. Here it rises steadily.</p></div><div class="pv grow"></div></div><div class="card pan row" data-c="C" style="padding:14px 20px;gap:16px;align-items:center;flex:1"><div style="width:292px"><div class="lbl tc-b" style="margin-bottom:4px">Cyclic</div><p style="font-size:21px;line-height:1.3">Long swings around the trend, such as boom and recession. Length not fixed.</p></div><div class="pv grow"></div></div><div class="card pan row" data-c="S" style="padding:14px 20px;gap:16px;align-items:center;flex:1"><div style="width:292px"><div class="lbl tc-g" style="margin-bottom:4px">Seasonal</div><p style="font-size:21px;line-height:1.3">Almost the same pattern in the same months every year.</p></div><div class="pv grow"></div></div><div class="card pan row" data-c="I" style="padding:14px 20px;gap:16px;align-items:center;flex:1"><div style="width:292px"><div class="lbl tc-r" style="margin-bottom:4px">Irregular</div><p style="font-size:21px;line-height:1.3">Unpredictable leftovers, such as a strike or a flood.</p></div><div class="pv grow"></div></div>
+  </div>
+</div>
+<aside class="notes"><p>Thank you, Vaishnavi. Trend analysis starts from one idea: a time series is built from four kinds of movement. The top graph is the observed series, and below it are the four parts.</p><p>Trend, in gold, is the general direction over a long period. Here it rises steadily. Cyclic movements, in teal, are long swings around the trend, like a business cycle of boom and recession. Their length is not fixed.</p><p>Seasonal movements, in red, are almost identical patterns that repeat in the same months every year, for example sweet sales at festival time or umbrella sales in the monsoon. Irregular movements, in grey, are unpredictable leftovers caused by events such as a strike or a flood.</p><p>Time series analysis means breaking a series into these four movements.</p></aside>
+</section>
+
+<section class="scene" id="s10" data-n="10">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1"><span class="scr">Additive</span> and multiplicative models</h2>
+<div class="slr a2" style="width:760px"><div class="top"><span>Trend slope: how fast the trend rises</span><output id="o10">0.9</output></div><input type="range" id="r10" min="0" max="2" step="0.05" value="0.9"></div>
+<div class="g2 a3" style="gap:24px">
+  <div class="card" style="padding:20px 24px"><div class="row" style="align-items:baseline;justify-content:space-between"><h3>Additive model</h3><div class="formula" style="font-size:40px">Y = T + C + S + I</div></div><div id="c10a"></div><p style="font-size:24px">Use when seasonal swings stay the same size.</p></div>
+  <div class="card" style="padding:20px 24px"><div class="row" style="align-items:baseline;justify-content:space-between"><h3>Multiplicative model</h3><div class="formula" style="font-size:40px">Y = T &times; C &times; S &times; I</div></div><div id="c10b"></div><p style="font-size:24px">Use when swings grow as the trend grows.</p></div>
+</div>
+<div class="navy a4" style="padding:18px 34px"><p style="font-size:30px;text-align:center">Seasonally adjusted data &nbsp;=&nbsp; <b>original data / seasonal index</b></p></div>
+<aside class="notes"><p>There are two standard ways to combine the four parts. In the additive model, Y equals T plus C plus S plus I. In the multiplicative model, Y equals T times C times S times I.</p><p>The additive model fits when seasonal swings stay the same size however high the trend goes, as on the left. The multiplicative model fits when the swings grow with the trend, as on the right. If a business doubles in size, its seasonal peaks double too. The multiplicative model is common in business data.</p><p>To remove seasonal variation, we calculate a seasonal index and divide the original data by it. This gives seasonally adjusted data, where the trend is easier to see.</p><p>Now Karthik will explain trend analysis itself.</p></aside>
+</section>
+
+<section class="scene" id="s11" data-n="11">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">What is <span class="scr">trend analysis</span>?</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:640px;gap:18px">
+    <p style="font-size:31px;line-height:1.35;color:var(--ink)">Trend analysis finds the <b>long-term direction</b> of a series: the <b class="tc-o">T</b> part of Y = T + C + S + I.</p>
+    <button class="tcard on" data-mode="understand" style="text-align:left;cursor:pointer"><div class="top"><span class="ic bg-b sm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16" y2="16"/></svg></span><h3>Understand</h3></div><p>See the direction without short-term noise.</p></button>
+    <button class="tcard" data-mode="forecast" style="text-align:left;cursor:pointer"><div class="top"><span class="ic bg-g sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Forecast</h3></div><p>Extend the trend line into the future.</p></button>
+    <button class="tcard" data-mode="detrend" style="text-align:left;cursor:pointer"><div class="top"><span class="ic bg-o sm"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/></svg></span><h3>Detrend</h3></div><p>Subtract the trend to study the rest.</p></button>
+  </div>
+  <div class="card grow" style="display:flex;flex-direction:column;gap:8px"><div class="lbl" id="l11" style="margin:0"></div><div id="c11" style="flex:1"></div><p class="small" id="m11" style="min-height:62px"></p></div>
+</div>
+<aside class="notes"><p>Thank you, Sinchana. Trend analysis finds the long-term direction of a time series, the T part of our equation.</p><p>The graphs at the bottom show four basic shapes of trend: upward, downward, horizontal, which means no trend, and non-linear or curved, such as growth that keeps speeding up. In each graph the gold line is the trend we want to find.</p><p>Why do we want it? To understand the general direction without being distracted by short-term ups and downs. To forecast, by extending the trend line into the future. And for detrending, which means subtracting the trend so the remaining oscillations are easier to study.</p></aside>
+</section>
+
+<section class="scene" id="s12" data-n="12">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Four methods to find the <span class="scr">trend</span></h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:870px;gap:18px">
+    <div class="g2" style="gap:18px">
+      <button class="tcard" data-go="13" style="text-align:left;cursor:pointer;padding:22px 26px"><div class="top"><span class="ic sm bg-y" style="font-family:var(--display);font-size:32px;color:#fff;font-weight:700">1</span><h3 style="font-size:32px">Freehand (graphic)</h3></div><p style="font-size:24px">Draw the trend line by eye through the plotted points.</p></button><button class="tcard" data-go="14" style="text-align:left;cursor:pointer;padding:22px 26px"><div class="top"><span class="ic sm bg-b" style="font-family:var(--display);font-size:32px;color:#fff;font-weight:700">2</span><h3 style="font-size:32px">Semi-average</h3></div><p style="font-size:24px">Split the data into two halves and join their averages.</p></button><button class="tcard" data-go="15" style="text-align:left;cursor:pointer;padding:22px 26px"><div class="top"><span class="ic sm bg-t" style="font-family:var(--display);font-size:32px;color:#fff;font-weight:700">3</span><h3 style="font-size:32px">Moving average</h3></div><p style="font-size:24px">Smooth the series by averaging successive groups of values.</p></button><button class="tcard" data-go="17" style="text-align:left;cursor:pointer;padding:22px 26px"><div class="top"><span class="ic sm bg-o" style="font-family:var(--display);font-size:32px;color:#fff;font-weight:700">4</span><h3 style="font-size:32px">Least squares</h3></div><p style="font-size:24px">Fit the line with the smallest sum of squared errors.</p></button>
+    </div>
+    <p style="font-size:26px;line-height:1.4">Sales rise overall, with small dips in <b>2018</b> and <b>2021</b>: an upward trend with some random variation.</p>
+    <p class="small">Common example for all four methods: yearly sales of a shop, Rs. lakh. This is sample data made for this seminar, not real data.</p>
+  </div>
+  <div class="col grow" style="gap:14px">
+    <div class="three" id="bars3d" style="height:450px"><span class="tag">drag to rotate</span></div>
+    <table class="t" id="t12" style="font-size:22px"></table>
+  </div>
+</div>
+<aside class="notes"><p>There are four classical methods to estimate the trend. One, the freehand or graphic method, where we draw the line by eye. Two, the semi-average method, where we use the averages of two halves of the data. Three, the moving average method, where we average successive groups of values. Four, the method of least squares, which fits the mathematically best line.</p><p>To compare them fairly, all four use the same data in the table: yearly sales of a shop from 2016 to 2024, in lakh rupees. This is a sample dataset made for this seminar, not real company data.</p><p>Sales rise overall, with small dips in 2018 and 2021, so there is an upward trend with some random variation. Vikas will now explain the first two methods.</p></aside>
+</section>
+
+<section class="scene" id="s13" data-n="13">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Method 1: <span class="scr">Freehand</span> (graphic) method</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="card" style="width:1010px;padding:16px 18px"><div id="c13"></div></div>
+  <div class="col grow" style="gap:14px">
+    <div class="feat" style="padding:12px 18px"><span class="ic sm bg-n" style="font-family:var(--display);font-size:30px;color:#fff;font-weight:700">1</span><p style="font-size:24px;line-height:1.3">Plot the data with time on the x axis.</p></div>
+    <div class="feat" style="padding:12px 18px"><span class="ic sm bg-n" style="font-family:var(--display);font-size:30px;color:#fff;font-weight:700">2</span><p style="font-size:24px;line-height:1.3">Draw a smooth line by hand, so points fall about equally above and below it.</p></div>
+    <div class="feat" style="padding:12px 18px"><span class="ic sm bg-n" style="font-family:var(--display);font-size:30px;color:#fff;font-weight:700">3</span><p style="font-size:24px;line-height:1.3">Read trend values from the line, or extend it to estimate future values.</p></div>
+    <div class="g2" style="gap:12px"><div class="soft" style="padding:14px 18px;background:var(--green-soft)"><div class="lbl tc-g" style="margin-bottom:4px">Advantages</div><p style="font-size:21px;line-height:1.3">No calculation. Quick. Can fit curved trends.</p></div><div class="soft" style="padding:14px 18px;background:var(--red-soft)"><div class="lbl tc-r" style="margin-bottom:4px">Limitation</div><p style="font-size:21px;line-height:1.3">Subjective. Different people draw different lines.</p></div></div>
+    <div class="btns"><button class="btn" id="b13clear" style="padding:12px 22px;font-size:22px">Clear</button><button class="btn" id="b13ex" style="padding:12px 22px;font-size:22px">Example by eye</button><button class="btn hot" id="b13rev" style="padding:12px 22px;font-size:22px">Show least squares</button></div>
+    <div class="msg" id="m13" style="font-size:23px;min-height:96px"></div>
+  </div>
+</div>
+<aside class="notes"><p>Thank you, Karthik. The freehand method is the simplest. Step one, plot the data with time on the x axis. Step two, draw a smooth line by hand through the overall movement, so that points are spread about equally above and below it. Step three, read trend values from the line, or extend it to estimate future values. The gold dashed line in our graph was drawn this way.</p><p>The advantages are that it needs no calculation, it is quick, and it can fit curved trends. The disadvantage is that it is subjective. Two people will draw two different lines on the same data, so it is not reliable for forecasting. This is why we move to methods that use calculation.</p></aside>
+</section>
+
+<section class="scene" id="s14" data-n="14">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Method 2: <span class="scr">Semi-average</span> method</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:1010px;gap:12px">
+    <div class="card" style="padding:16px 18px"><div id="c14"></div></div>
+    <p class="small" style="font-size:21px">The middle year 2020 is left out, because 9 years cannot be split into two equal halves. The method assumes a straight line trend and is affected by extreme values.</p>
+  </div>
+  <div class="col grow" style="gap:10px">
+    <div class="calc" data-s="2"><div class="l">Group 1 mean (2016 to 2019)</div><div class="v">168 / 4 = 42.00 at 2017.5</div></div>
+    <div class="calc" data-s="2"><div class="l">Group 2 mean (2021 to 2024)</div><div class="v">229 / 4 = 57.25 at 2022.5</div></div>
+    <div class="calc" data-s="3"><div class="l">Slope</div><div class="v">(57.25 - 42.00) / 5 = 3.05 per year</div></div>
+    <div class="calc" data-s="3"><div class="l">Trend line</div><div class="v">Y = 42 + 3.05 (t - 2017.5)</div></div>
+    <div class="calc final" data-s="4"><div class="l">Forecast for 2025</div><div class="v">Y = 64.88 lakh</div></div>
+    <div class="btns" style="margin-top:6px"><button class="btn" id="b14prev" style="padding:12px 24px;font-size:23px">Back</button><button class="btn hot" id="b14next" style="padding:12px 24px;font-size:23px">Next step</button><span class="small" id="st14" style="align-self:center"></span></div>
+  </div>
+</div>
+<aside class="notes"><p>The semi-average method removes some of that personal bias. We split the data into two equal parts and find the average of each. We have nine years, an odd number, so we leave out the middle year, 2020.</p><p>Group one is 2016 to 2019. 41 plus 42 plus 39 plus 46 is 168, and 168 divided by 4 is 42.00. Group two is 2021 to 2024. 50 plus 56 plus 60 plus 63 is 229, and divided by 4 it gives 57.25. Each average is plotted at the middle of its group, at 2017.5 and 2022.5. These are the two red squares.</p><p>We join them with a straight line. The slope is 57.25 minus 42.00, which is 15.25, divided by 5 years, giving 3.05. So sales grow by about 3.05 lakh a year, and the trend line is Y equals 42 plus 3.05 times t minus 2017.5. For 2025 this gives about 64.88 lakh.</p><p>The limitation is that it works only for straight line trends, and extreme values affect the averages. Next, Yashas will explain moving averages.</p></aside>
+</section>
+
+<section class="scene" id="s15" data-n="15">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Method 3: <span class="scr">Moving average</span> method</h2>
+<div class="a2"><div class="lbl">A 3-year window sliding over the data (Rs. lakh, sample data)</div><div class="wbox" id="w15"></div><div class="wres" id="r15"></div></div>
+<div class="row a3" style="gap:24px;flex:1">
+  <div class="col" style="width:640px;gap:12px">
+    <div class="calc show" id="e15" style="opacity:1;transform:none"><div class="l">Window</div><div class="v" id="ev15" style="font-size:30px">&nbsp;</div></div>
+    <div class="calc show" style="opacity:1;transform:none"><div class="l">Formula</div><div class="v" style="font-size:30px">MA(t) = (y(t-1) + y(t) + y(t+1)) / 3</div></div>
+    <div class="btns"><button class="btn hot" id="b15play" style="padding:12px 26px;font-size:23px">Replay</button></div>
+  </div>
+  <div class="g3 grow" style="gap:18px">
+    <div class="tcard" style="padding:20px 24px"><div class="top"><span class="ic bg-b sm"><svg viewBox="0 0 24 24"><path d="M2 14c2-6 4 2 6-3s4 3 6-2 4 4 8-1"/></svg></span><h4>Smooths the data</h4></div><p style="font-size:22px">Removes cyclic, seasonal and irregular movements when the period is suitable.</p></div>
+    <div class="tcard" style="padding:20px 24px"><div class="top"><span class="ic bg-r sm"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/></svg></span><h4>Loses points at the ends</h4></div><p style="font-size:22px">A 3-year window loses one year on each side. An even period needs centring.</p></div>
+    <div class="tcard" style="padding:20px 24px"><div class="top"><span class="ic bg-y sm"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><line x1="12" y1="10" x2="12" y2="15"/><line x1="12" y1="18" x2="12" y2="18.1"/></svg></span><h4>Sensitive to outliers</h4></div><p style="font-size:22px">A weighted moving average gives the middle value more weight and reduces this.</p></div>
+  </div>
+</div>
+<aside class="notes"><p>Thank you, Vikas. In the moving average method, we replace each value by the average of a few values around it. First we choose the period, such as 3 years.</p><p>In the diagram, the window covers the first three years, 41, 42 and 39. Their average, 40.67, is placed at the middle year, 2017. Then the window slides forward by one year and we repeat. The formula is: the average at year t equals the values at t minus 1, t and t plus 1, added and divided by 3.</p><p>Some properties from the textbook. It smooths the data and removes cyclic, seasonal and irregular movements when the period is suitable. It loses data at both ends, one year on each side for a 3-year window. And it is sensitive to outliers, which a weighted moving average reduces by giving the middle value more weight.</p><p>For an even period such as 4 years, the averages fall between two years, so we take a second average of two values to centre them.</p></aside>
+</section>
+
+<section class="scene" id="s16" data-n="16">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Moving average: <span class="scr">worked</span> example</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:760px;gap:12px"><table class="t" id="t16" style="font-size:25px"></table><p class="small" style="font-size:21px">Total = sum of <span id="k16a">3</span> values. &nbsp;Average = total / <span id="k16b">3</span>.</p></div>
+  <div class="col grow" style="gap:10px">
+    <div class="card" style="padding:14px 16px"><div id="c16"></div></div>
+    <div class="slr" style="padding:0 6px"><div class="top"><span>Window length (years)</span><output id="o16">3</output></div><input type="range" id="r16" min="3" max="7" step="2" value="3"></div>
+    <p style="font-size:24px;line-height:1.35">The dips of 2018 and 2021 almost disappear. But there is <b>no equation</b>, so it cannot be used directly to forecast.</p>
+  </div>
+</div>
+<aside class="notes"><p>Here are the calculations. The 3-year moving total for 2017 is 41 plus 42 plus 39, which is 122, and dividing by 3 gives 40.67. For 2018 it is 42 plus 39 plus 46, which is 127, giving 42.33. We continue like this and get 46.00 for 2019, 49.67 for 2020, 53.00 for 2021, 55.33 for 2022 and 59.67 for 2023. There is no value for 2016 and 2024.</p><p>In the graph, the gold line is the moving average. Notice how the dips of 2018 and 2021 have almost disappeared. The gold line rises smoothly, which shows the trend clearly.</p><p>One limitation: the moving average gives trend values for the years we have, but it does not give an equation, so we cannot directly use it to forecast. For that we need our last method, which Yogesh will explain.</p></aside>
+</section>
+
+<section class="scene" id="s17" data-n="17">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Method 4: <span class="scr">Least squares</span> method</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:1010px;gap:10px">
+    <div class="card" style="padding:16px 18px"><div id="c17"></div></div>
+    <p class="small" style="font-size:21px">Red squares show the squared residuals. Least squares makes the sum of the squares as small as possible.</p>
+  </div>
+  <div class="col grow" style="gap:12px">
+    <div class="slr"><div class="top"><span>a (starting level)</span><output id="oa17">40</output></div><input type="range" id="ra17" min="30" max="70" step="0.5" value="40"></div>
+    <div class="slr"><div class="top"><span>b (slope per year)</span><output id="ob17">1.0</output></div><input type="range" id="rb17" min="0" max="6" step="0.1" value="1"></div>
+    <div class="kpi" id="k17"><div class="l">Sum of squared errors</div><div class="v" id="kv17">0</div></div>
+    <div class="btns"><button class="btn hot" id="b17best" style="padding:12px 26px;font-size:23px">Best fit</button></div>
+    <div class="navy" style="padding:16px 22px"><div class="lbl" style="color:#9fb4d6;margin-bottom:4px">Straight line model</div><p style="font-size:24px;margin-bottom:8px"><b>Y = a + b x</b> &nbsp;(a = starting level, b = slope)</p><div class="lbl" style="color:#9fb4d6;margin-bottom:4px">Normal equations</div><p style="font-size:22px;margin-bottom:8px">&Sigma;Y = n a + b &Sigma;x &nbsp;&nbsp; &Sigma;xY = a &Sigma;x + b &Sigma;x&sup2;</p><div class="lbl" style="color:#9fb4d6;margin-bottom:4px">Origin at the middle year, so &Sigma;x = 0</div><p style="font-size:22px">a = &Sigma;Y / n &nbsp;&nbsp; b = &Sigma;xY / &Sigma;x&sup2;</p></div>
+  </div>
+</div>
+<aside class="notes"><p>Thank you, Yashas. The method of least squares fits the line of best fit. We assume a straight line, Y equals a plus b x, where a is the starting level and b is the slope.</p><p>For every year, the actual value differs from the line by a small vertical distance, called a residual, shown by the red segments. Least squares chooses a and b so that the sum of the squares of these residuals is as small as possible. That is why it has this name.</p><p>This gives two normal equations. Sum of Y equals n times a plus b times sum of x. And sum of x Y equals a times sum of x plus b times sum of x squared.</p><p>To make the calculation easy, we measure time from the middle year, so x runs from minus 4 to plus 4 and the sum of x is zero. Then a equals sum of Y divided by n, and b equals sum of x Y divided by sum of x squared.</p></aside>
+</section>
+
+<section class="scene" id="s18" data-n="18">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Least squares: <span class="scr">worked</span> example</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:800px;gap:10px"><table class="t" id="t18" style="font-size:24px"></table><p class="small" style="font-size:21px" id="h18"></p></div>
+  <div class="col grow" style="gap:12px">
+    <div class="card" style="padding:12px 14px"><div id="c18"></div></div>
+    <div class="g3" style="gap:10px">
+      <div class="calc" data-s="5"><div class="l">a = &Sigma;Y / n</div><div class="v">450 / 9 = 50</div></div>
+      <div class="calc" data-s="5"><div class="l">b = &Sigma;xY / &Sigma;x&sup2;</div><div class="v">180 / 60 = 3</div></div>
+      <div class="calc" data-s="6"><div class="l">x = year - 2020</div><div class="v">Y = 50 + 3x</div></div>
+    </div>
+    <div class="calc final" data-s="7"><div class="l">Forecast</div><div class="v">2025 (x = 5) = 65 lakh, &nbsp;&nbsp;2026 (x = 6) = 68 lakh</div></div>
+    <div class="btns"><button class="btn" id="b18prev" style="padding:10px 22px;font-size:22px">Back</button><button class="btn hot" id="b18next" style="padding:10px 22px;font-size:22px">Next step</button><span class="small" id="st18" style="align-self:center"></span></div>
+  </div>
+</div>
+<aside class="notes"><p>Now the calculation. Taking 2020 as the origin, x runs from minus 4 to 4. The table gives x, Y, x squared and x Y for each year. The totals are: sum of Y is 450, sum of x is 0, sum of x squared is 60, and sum of x Y is 180.</p><p>So a equals 450 divided by 9, which is 50. And b equals 180 divided by 60, which is 3. The trend equation is Y equals 50 plus 3x, with the origin at 2020 and x measured in years. It says that the average sales were 50 lakh in 2020, and they increase by 3 lakh every year.</p><p>Now we can forecast. For 2025, x is 5, so Y is 50 plus 15, which is 65 lakh. For 2026, x is 6, giving 68 lakh. Notice that the semi-average method predicted 64.88 for 2025, which is very close.</p><p>Abhishek will now compare all four methods.</p></aside>
+</section>
+
+<section class="scene" id="s19" data-n="19">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1"><span class="scr">Comparing</span> the four methods</h2>
+<div class="row a2" style="flex:1;gap:28px">
+  <div class="col" style="width:880px;gap:12px">
+    <div class="card" style="padding:14px 16px"><div id="c19"></div></div>
+    <div class="legend" id="lg19"></div>
+  </div>
+  <div class="col grow" style="gap:12px">
+    <table class="t left" style="font-size:21px"><thead><tr><th>Method</th><th>Best for</th><th>Main limitation</th><th>Equation</th></tr></thead><tbody>
+      <tr><td>Freehand</td><td>Quick look, any shape</td><td>Subjective</td><td>No</td></tr>
+      <tr><td>Semi-average</td><td>Simple and objective</td><td>Straight line only, extreme values</td><td>Yes</td></tr>
+      <tr><td>Moving average</td><td>Smoothing any shape</td><td>Loses end points, no equation</td><td>No</td></tr>
+      <tr><td>Least squares</td><td>Best fit and forecast</td><td>Straight line, outliers</td><td>Yes</td></tr></tbody></table>
+    <div class="g2" style="gap:12px"><div class="kpi"><div class="l">Semi-average, 2025</div><div class="v">64.88 lakh</div></div><div class="kpi hot"><div class="l">Least squares, 2025</div><div class="v">65.00 lakh</div></div></div>
+    <p style="font-size:23px;line-height:1.4"><b>Quick look:</b> freehand. &nbsp;<b>Smooth a wavy series:</b> moving average. &nbsp;<b>Forecast:</b> least squares.</p>
+  </div>
+</div>
+<aside class="notes"><p>Thank you, Yogesh. Let us compare the four methods. Freehand is fastest and needs no calculation, but it is subjective. Semi-average is simple and objective and gives an equation, but fits only a straight line. Moving average suits any shape of trend and smooths well, but loses end values and gives no equation. Least squares gives the best fitting line, an equation and forecasts, but assumes a straight line and is affected by outliers.</p><p>In the graph, all three lines follow almost the same path for our data. For 2025, semi-average gives 64.88 and least squares gives 65.00.</p><p>So, for a quick look use freehand. To smooth a wavy series use the moving average. For a forecast use least squares.</p></aside>
+</section>
+
+<section class="scene" id="s20" data-n="20">
+
+<div class="eyebrow a1">Part 2 · Trend analysis</div><h2 class="a1">Applications of <span class="scr">trend analysis</span></h2>
+<div class="g3 a2" style="gap:22px">
+<div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-b sm"><svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span><h3 style="font-size:32px">Stock market</h3></div><p style="font-size:24px">Is a share in a long upward or downward phase?</p></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-o sm"><svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="11"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/></svg></span><h3 style="font-size:32px">Sales and demand</h3></div><p style="font-size:24px">Plan stock and production.</p></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-g sm"><svg viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></span><h3 style="font-size:32px">Weather and climate</h3></div><p style="font-size:24px">Detect long-term change, such as rising temperature.</p></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-r sm"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></span><h3 style="font-size:32px">Healthcare</h3></div><p style="font-size:24px">Follow a patient's readings over weeks.</p></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-y sm"><svg viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg></span><h3 style="font-size:32px">Energy</h3></div><p style="font-size:24px">Forecast the demand for power.</p></div><div class="tcard" style="padding:22px 28px;gap:8px"><div class="top"><span class="ic bg-t sm"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/></svg></span><h3 style="font-size:32px">Economics</h3></div><p style="font-size:24px">Study inflation and growth.</p></div>
+</div>
+<div class="a3"><div class="lbl">Where trend analysis sits in time series mining</div>
+<div class="flow"><div class="st">Raw series</div><span class="ar">&rarr;</span><div class="st">Pre-processing</div><span class="ar">&rarr;</span><div class="st hot">Trend analysis</div><span class="ar">&rarr;</span><div class="st" style="font-size:27px">Forecasting, clustering, anomaly detection</div></div></div>
+<aside class="notes"><p>Trend analysis is used in many fields. In the stock market, to see whether a share is in a long upward or downward phase. In sales and demand forecasting, to plan stock and production. In weather and climate studies, to detect long-term changes such as a rise in average temperature. In healthcare, to follow a patient's readings over weeks. In energy, to forecast the demand for power. And in economics, to study inflation and growth.</p><p>As we said earlier, removing the trend, which is detrending, also helps us find seasonal patterns and unusual points. In data mining, trend analysis is usually the first step before forecasting, clustering or anomaly detection on time series.</p></aside>
+</section>
+
+<section class="scene" id="s21" data-n="21">
+
+<div class="eyebrow a1">Summary</div><h2 class="a1">What to <span class="scr">remember</span></h2>
+<div class="row a2" style="gap:28px;flex:1">
+  <div class="col" style="width:1000px;gap:14px">
+    <div class="sum-card" style="padding:16px 26px;flex:1"><span class="nn" style="width:58px;height:58px;font-size:30px">1</span><p style="font-size:26px">A time series is data recorded over time, and the order matters.</p></div><div class="sum-card" style="padding:16px 26px;flex:1"><span class="nn" style="width:58px;height:58px;font-size:30px">2</span><p style="font-size:26px">It has four components: trend, cyclic, seasonal and irregular, combined additively or multiplicatively.</p></div><div class="sum-card" style="padding:16px 26px;flex:1"><span class="nn" style="width:58px;height:58px;font-size:30px">3</span><p style="font-size:26px">Trend analysis finds the long-term direction of the series.</p></div><div class="sum-card" style="padding:16px 26px;flex:1"><span class="nn" style="width:58px;height:58px;font-size:30px">4</span><p style="font-size:26px">Four methods: freehand, semi-average, moving average and least squares. Least squares gives the best fit and a forecast.</p></div>
+  </div>
+  <div class="card grow" style="padding:22px 28px"><div class="lbl">References</div><ul class="refs" style="padding-left:22px;margin:0">
+    <li>Han, Kamber and Pei. <i>Data Mining: Concepts and Techniques</i>, 3rd ed. Morgan Kaufmann, 2011.</li>
+    <li>INFLIBNET e-PG Pathshala. <i>Measurement of Secular Trend</i>.</li>
+    <li>UGC/CEC module. <i>Measurement of trend by moving average</i>.</li>
+    <li>OpenStax. <i>Principles of Data Science</i>, 5.2 Components of Time Series Analysis.</li>
+    <li>Esling and Agon. Time-series data mining. <i>ACM Computing Surveys</i>, 2012.</li></ul></div>
+</div>
+<div class="a3 row" style="align-items:center;gap:24px"><span class="thanks">Thank you.</span><span class="scr" style="font-size:72px">Questions?</span></div>
+<aside class="notes"><p>To summarise. A time series is data recorded over time, where the order matters. It has four components, trend, cyclic, seasonal and irregular, which are combined additively or multiplicatively. Trend analysis finds the long-term direction.</p><p>The freehand method is quick but subjective. The semi-average method uses the means of two halves. The moving average smooths out short-term movements. And least squares gives the best fitting line and lets us forecast.</p><p>The references we used are on the slide. Thank you, ma'am, and thank you everyone for listening. We would be happy to answer any questions.</p></aside>
+</section>
+
+<div id="notesPanel" hidden></div>
+<div id="hud" aria-label="Slide controls">
+  <button class="hud-btn" id="prev" title="Previous (Left arrow)" aria-label="Previous slide">&#8592;</button>
+  <span id="count">1 / 21</span>
+  <button class="hud-btn" id="next" title="Next (Right arrow or Space)" aria-label="Next slide">&#8594;</button>
+  <button class="hud-btn" id="fs" title="Full screen (F)" aria-label="Full screen" style="font-size:22px">&#9974;</button>
+  <button class="hud-btn" id="nt" title="Script notes (N)" aria-label="Script notes" style="font-size:22px">N</button>
+  <button class="hud-btn" id="hp" title="Help (?)" aria-label="Help" style="font-size:22px">?</button>
+</div>
+<div id="progress"><span></span></div>
+<div id="help" hidden><div class="box"><h3 style="margin-bottom:14px">Keyboard</h3>
+<div><kbd>&rarr;</kbd> <kbd>Space</kbd> next &nbsp; <kbd>&larr;</kbd> back</div>
+<div><kbd>Home</kbd> <kbd>End</kbd> first and last slide</div>
+<div><kbd>F</kbd> full screen &nbsp; <kbd>N</kbd> script notes &nbsp; <kbd>?</kbd> this help</div>
+<div style="margin-top:10px;color:#6B7280">On the step-by-step slides, Space reveals the next step.</div></div></div>
+</div></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
