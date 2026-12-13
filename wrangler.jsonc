@@ -1,0 +1,8 @@
+{
+  // Static site served by Cloudflare Workers (static assets). No build step.
+  "name": "time-series-seminar",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
